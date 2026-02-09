@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>***** para Edu 💙</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        /* SOBRE */
+        .envelope {
+            width: 340px;
+            height: 220px;
+            background: #eae1c6;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* TAPA */
+        .flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d6c7a1;
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 3;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        /* CARTA */
+        .letter {
+            position: absolute;
+            bottom: -100%;
+            left: 10px;
+            width: 320px;
+            height: 200px;
+            background: #fffdf6;
+            border-radius: 10px;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: bottom 1s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .letter {
+            bottom: 10px;
+        }
+
+        .letter h2 {
+            margin: 5px 0;
+            color: #2c5364;
+            font-size: 18px;
+        }
+
+        .letter p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* BOTONES */
+        button {
+            margin: 10px 6px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #2c5364;
+            color: white;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* MEME */
+        #meme {
+            display: none;
+        }
+
+        #meme img {
+            max-width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="flap"><br></div>
+            <div class="letter">
+                <h2>💙 **** mi ***** amigo Edu 💙</h2>
+                <p>Hoy ** un buen momento para ********** lo valioso *** eres. Gracias por cada risa, cada consejo y cada momento compartido.<br><br>Tenerte como ***** es una suerte enorme y ** orgullo. Que la vida te devuelva todo lo ***** que das.<br><br>Feliz d&iacute;a del mejor amigo, Edu 🤝✨</p>
+            </div>
+        </div>
+        <div><button>&nbsp;Abierto&nbsp;</button> <button>Cerrar</button> <button>Siguiente ➡️</button></div>
+        <div id="meme"><img src="meme.jpg" alt="meme"><br><button>⬅️ Regresar</button></div>
+    </div><!-- Música de fondo -->
+    <p><iframe width="0" height="0" src="https://www.youtube.com/embed/qQzdAsjWGPg?autoplay=1&mute=1&loop=1&playlist=qQzdAsjWGPg"> </iframe></p>
+    <script>
+        function openCard() {
+            document.getElementById("envelope").classList.add("open");
+        }
+        
+        function closeCard() {
+            document.getElementById("envelope").classList.remove("open");
+        }
+        
+        function next() {
+            document.getElementById("envelope").style.display = "none";
+            document.getElementById("meme").style.display = "block";
+        }
+        
+        function back() {
+            document.getElementById("meme").style.display = "none";
+            document.getElementById("envelope").style.display = "block";
+        }
+    </script>
+
+<div style="color: red">Prueba de Word a HTML - por favor <a href="https://wordtohtml.net/site/payment">Go PRO</a> para obtener el HTML completo.</div>
+</body>
+
+</html>
